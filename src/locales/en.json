@@ -7,7 +7,8 @@
   },
   "dropzone": {
     "prompt": "Drop a video here, or click to choose one",
-    "formats": "MP4, MOV, WebM, MKV, and more"
+    "formats": "MP4, MOV, WebM, MKV, and more",
+    "background": "Or shrink one in the background (keeps going if you leave the app)"
   },
   "controls": {
     "targetSize": "Target size",

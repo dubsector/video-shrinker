@@ -16,4 +16,5 @@
 <paths>
     <files-path path="twa_splash/" name="twa_splash" />
     <cache-path path="shared_videos/" name="shared_videos" />
+    <external-files-path path="Movies/" name="shrunk_videos" />
 </paths>

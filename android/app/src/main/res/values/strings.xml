@@ -43,4 +43,31 @@
   <string name="shareRelayTitle">Preparing your video</string>
   <string name="shareRelayStarting">Waiting for the sharing app…</string>
   <string name="shareRelayFailed">Could not receive the video: %1$s</string>
+
+  <!-- Shrinking on the phone (ShrinkActivity, ShrinkService). -->
+  <string name="shrinkShareLabel">Shrink in background</string>
+  <string name="shrinkScreenTitle">Shrink in the background</string>
+  <string name="shrinkTargetLabel">Target size</string>
+  <string name="shrinkExplain">Keeps going if you leave the app or lock the phone. You\'ll get a notification when it\'s done, and the video is saved to Movies/Video Shrinker.</string>
+  <string name="shrinkOpenFullApp">Open full app</string>
+  <string name="shrinkStart">Shrink</string>
+  <string name="shrinkStarted">Shrinking. You\'ll get a notification when it\'s done.</string>
+  <string name="shrinkAlreadyRunning">Already shrinking a video. Wait for it to finish or cancel it from the notification.</string>
+  <string name="shrinkChannelProgress">Shrinking progress</string>
+  <string name="shrinkChannelDone">Video ready</string>
+  <string name="shrinkProgressTitle">Shrinking video</string>
+  <string name="shrinkPreparing">Getting the video ready…</string>
+  <string name="shrinkPercent">%1$d%%</string>
+  <string name="shrinkPercentRetry">%1$d%% · try %2$d to fit the size</string>
+  <string name="shrinkSecondsLeft">about %1$d s left</string>
+  <string name="shrinkMinutesLeft">about %1$d min left</string>
+  <string name="shrinkSaving">Saving…</string>
+  <string name="shrinkDoneTitle">Your video is ready</string>
+  <string name="shrinkOverTarget">still over %1$d MB</string>
+  <string name="shrinkShare">Share</string>
+  <string name="shrinkFailedTitle">Couldn\'t shrink the video</string>
+  <string name="shrinkNoData">The video could not be read.</string>
+  <string name="shrinkNotVideo">This file doesn\'t look like a video.</string>
+  <string name="shrinkSaveFailed">The video could not be saved.</string>
+  <string name="shrinkTimedOut">Android stopped the shrink after running too long.</string>
 </resources>
