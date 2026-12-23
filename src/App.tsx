@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import './App.css';
+import { BACKGROUND_SHRINK_URL, inAndroidApp } from './lib/androidApp';
 import { setAppBusy } from './lib/appBusy';
 import type { ConversionPhase, ConvertResult } from './lib/convert';
 import { ConversionCancelledError, type ConversionHandle, prepareConverter, releaseOutputs, startConversion } from './lib/converter';
@@ -81,6 +82,8 @@ function App() {
   // Whether a "video is ready" alert can be shown, asked for from a button
   // while a shrink runs rather than on launch.
   const [alertPermission, setAlertPermission] = useState<AlertPermission>(doneAlertPermission);
+  // Inside the Android app, which can shrink in the background itself.
+  const [androidApp] = useState(inAndroidApp);
   const [isDragging, setIsDragging] = useState(false);
   const [receivingShare, setReceivingShare] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -533,6 +536,12 @@ function App() {
           )}
         </div>
 
+        {androidApp && !converting && (
+          <a className="link-button background-shrink" href={BACKGROUND_SHRINK_URL}>
+            {t('dropzone.background')}
+          </a>
+        )}
+
         <div className="controls">
           <label className="field">
             <span>{t('controls.targetSize')}</span>
@@ -633,7 +642,11 @@ function App() {
             </div>
             <div className="progress-footer">
               <span className="time-left">{!paused && timeLeft}</span>
-              {alertPermission === 'default' && (
+              {/* In the Android app this page pauses once it's left, so the
+                  alert would only come after the user is back. The app's own
+                  background shrink (offered below the video picker) is the
+                  one that alerts. */}
+              {alertPermission === 'default' && !androidApp && (
                 <button type="button" className="link-button" onClick={offerDoneAlert}>
                   {t('notify.offer')}
                 </button>

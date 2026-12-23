@@ -24,6 +24,12 @@
 
     
         <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+
+    <!-- Shrinking on the phone in the background (ShrinkService). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
     
 
     
@@ -179,6 +185,35 @@
                 <data android:mimeType="video/*" />
             </intent-filter>
         </activity>
+
+        <!-- Shrinks a video on the phone itself, so it keeps going in the
+             background. A second entry in the share sheet, and the target of
+             the web app's "Shrink in the background" link
+             (videoshrinker://pick). If `bubblewrap update` regenerates this
+             manifest, restore this activity and ShrinkService by hand, as for
+             ShareRelayActivity above. -->
+        <activity android:name="ShrinkActivity"
+            android:label="@string/shrinkShareLabel"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="video/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="videoshrinker" android:host="pick" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".ShrinkService"
+            android:exported="false"
+            android:foregroundServiceType="mediaProcessing|dataSync" />
 
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
 
